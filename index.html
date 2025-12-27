@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A performant todo list built with HTML/CSS/JS">
+<title>Simple Todo App</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+<h1>Simple Todo App</h1>
+</header>
+<main>
+<form id="todo-form">
+<div class="input-group">
+<label for="todo-input">New todo</label>
+<input type="text" id="todo-input" placeholder="What needs to be done?" aria-required="true" aria-describedby="input-error" autocomplete="off">
+<span id="input-error" class="error" role="alert"></span>
+</div>
+<button type="submit" id="add-btn" disabled>Add</button>
+</form>
+<div class="controls">
+<div class="filters" role="group" aria-label="Filter todos">
+<button type="button" class="filter active" data-filter="all" aria-pressed="true">All</button>
+<button type="button" class="filter" data-filter="active" aria-pressed="false">Active</button>
+<button type="button" class="filter" data-filter="completed" aria-pressed="false">Completed</button>
+</div>
+<p id="progress" aria-live="polite" aria-atomic="true"></p>
+</div>
+<div id="empty-state" class="empty" hidden>
+<p>No todos yet—add one above!</p>
+</div>
+<ul id="todo-list" aria-label="Todo items"></ul>
+<button type="button" id="clear-completed" hidden>Clear completed</button>
+</main>
+<footer>
+<p>© 2025 Simple Todo App</p>
+</footer>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden>
+<span id="toast-message">Todo deleted</span>
+<button type="button" id="undo-btn">Undo</button>
+</div>
+<div id="announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+<script src="script.js" defer></script>
+</body>
+</html>
